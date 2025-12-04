@@ -1,0 +1,24 @@
+{
+  "name": "melisa-onder-autonomize-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "tests": "npx playwright test",
+    "test-file": "npx playwright test --grep agent-integration.spec.ts",
+    "test-tag": "npx playwright test --grep @AI-001",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1"
+  },
+  "dependencies": {
+    "otplib": "^12.0.1"
+  }
+}

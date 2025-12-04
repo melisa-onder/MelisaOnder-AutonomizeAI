@@ -1,0 +1,52 @@
+Task: MODEL INTEGRATION
+    Validation of inputs and outputs for the AI Risk Model.
+
+
+TEST CASE: MI-001 - Valid End-to-End Prediction Flow -> Priority: High
+    Verify the complete flow from valid record input to valid model prediction.
+
+    STEPS:
+        1. Generate a valid patient record.
+        2. Validate the record schema (Input Validation).
+        3. Send the record to the fakeRiskModel function.
+        4. Receive the prediction.
+        5. Validate the prediction structure (Output Validation).
+
+    EXPECTED RESULT: 
+        Input validation passes, model returns a prediction, and output validation passes.
+        
+
+
+TEST CASE: MI-002 - Invalid Input Blocking -> Priority: High
+    Verify that invalid records are flagged before being sent to the model.
+
+    STEPS:
+        1. Generate a record with invalid data (e.g., invalid date format, missing ID).
+        2. Validate the record schema.
+
+    EXPECTED RESULT: 
+        The system flags the errors, preventing the invalid data from being processed.
+
+
+TEST CASE: MI-003 - Invalid Model Output Detection -> Priority: High
+    Verify that the system detects malformed responses from the AI model.
+
+    STEPS:
+        1. Create a mock invalid prediction object (e.g., 'risk_score' as a string "0.9").
+        2. Pass this object to the validateModelResponse() function.
+
+    EXPECTED RESULT: 
+        The validation function reports the type mismatch or missing fields.
+
+
+TEST CASE: MI-004 - Full Integration Flow -> Priority: High
+    Verify the integration of agent extraction, validation, and model prediction in a single unified test.
+
+    STEPS:
+        1. Simulate an extracted record from an agent.
+        2. Perform schema validation.
+        3. Call the risk model.
+        4. Perform response validation.
+
+    EXPECTED RESULT: 
+        The entire pipeline executes successfully without errors.

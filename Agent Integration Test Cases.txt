@@ -1,0 +1,62 @@
+Task: AGENT INTEGRATION
+    Validation of patient records extracted by agents.
+
+TEST CASE: AI-001 - Valid Patient Record Schema -> Priority: High
+    Verify that a fully populated, valid patient record passes schema validation.
+
+    STEPS:
+        1. Generate a fake patient record using the patient factory.
+        2. Ensure all fields (patient_id, age, dob, etc.) are populated with valid data.
+        3. Pass the record to the validatePatientSchema() function.
+
+    EXPECTED RESULT:   
+        The validation function returns an empty error array, indicating success.
+
+
+TEST CASE: AI-002 - Missing Required Fields -> Priority: High
+    Verify that the system detects and reports missing mandatory fields.
+    
+    STEPS:
+        1. Generate a patient record.
+        2. Manually set 'patient_id' and 'provider_name' to empty strings.
+        3. Pass the record to the validatePatientSchema() function.
+
+    EXPECTED RESULT: 
+        The validation function returns error messages for the specific missing fields.
+
+
+TEST CASE: AI-003 - Invalid Date Formats -> Priority: High
+    Verify that the system rejects dates not in 'YYYY-MM-DD' format.
+
+    STEPS:
+        1. Generate a patient record.
+        2. Set 'dob' to "12/04/1985" (MM/DD/YYYY format).
+        3. Set 'visit_date' to "2025/12/01" (YYYY/MM/DD format).
+        4. Pass the record to the validatePatientSchema() function.
+
+    EXPECTED RESULT: 
+        The validation function returns specific error messages for invalid date formats.
+
+
+TEST CASE: AI-004 - Bulk Record Validation -> Priority: Medium
+    Verify that the system can validate a batch of multiple records without failure.
+
+    STEPS:
+        1. Generate an array of 10 valid fake patient records.
+        2. Iterate through each record.
+        3. Validate each record individually.
+
+    EXPECTED RESULT: 
+        All 10 records pass validation with no errors.
+
+
+TEST CASE: AI-005 - Invalid Data Types -> Priority: High
+    Verify that the system detects incorrect data types (e.g., string instead of number).
+
+    STEPS:
+        1. Generate a patient record.
+        2. Manually set 'age' to the string "thirty" (expected: number).
+        3. Pass the record to the validatePatientSchema() function.
+
+    EXPECTED RESULT: 
+        The validation function reports a type mismatch error.

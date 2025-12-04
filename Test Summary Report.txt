@@ -1,0 +1,68 @@
+#Test Summary Report – Autonomize AI Assignment
+
+###1. Overview
+
+This report summarizes the tests executed for the Autonomize AI QA / Sr. QA Engineer assignment.
+
+#Tracks covered in this submission:
+
+1.Agent Integration – Schema Validation
+2.Model Integration – Input & Output Validation
+
+The optional **UX/UI Validation** track is intentionally **out of scope** for this submission.
+
+The focus of this work is on:
+
+- Data quality and schema validation for patient records
+- Safe integration with an AI risk model (input and output validation)
+- Using synthetic (faker-based) data to simulate realistic flows without exposing PHI
+
+
+---
+
+#2. Scope and Selected Tracks
+
+#2.1 In Scope
+
+- Agent Integration
+  - Validation of patient records produced by a Data Extraction Agent
+  - Schema validation for required fields, data types, and formats
+  - Robustness checks using multiple faker-generated records
+
+- Model Integration
+  - Validation of the model input (`PatientRecord`)
+  - Validation of the model output (`ModelPrediction`)
+  - Simulation of end-to-end flow:
+    - Agent extraction (simulated)
+    - Input validation
+    - Model call (fake model)
+    - Output validation
+
+### 2.2 Out of Scope
+
+- UX/UI validation for user error scenarios (e.g., uploading invalid charts)
+- Real integration with external systems or real ML endpoints
+- Performance, load, or stress testing
+- Security, authorization, and access control testing
+
+These areas are outside the scope of this assignment but are acknowledged as important for a production system.
+
+
+---
+
+### 3. Test Execution
+
+- Environment: Local development machine (Playwright test runner)
+- Tech stack: Node.js, TypeScript, Playwright Test
+- Key dependencies: `@playwright/test`, `faker` (or equivalent) for synthetic data generation
+- Command used to run tests:
+
+  ```bash
+  npx playwright test
+
+
+| Track             | Tests Executed | Passed | Failed |
+| ----------------- | -------------- | ------ | ------ |
+| Agent Integration | 5              | 5      | 0      |
+| Model Integration | 4              | 4      | 0      |
+| **Total**         | 9              | 9      | 0      |
